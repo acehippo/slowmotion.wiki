@@ -1,1 +1,1 @@
-## slowmotion's note
+## SlowMotion's note
