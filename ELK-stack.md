@@ -1,5 +1,5 @@
 ### ELK (ElasticSearch + LogStash + Kibana)
-![image](slowmotion/seoul-metro-demo.png)
+![image](images/seoul-metro-demo.png)
 
 ### Kibana [[https://www.elastic.co/products/kibana]]
   * Flexible analytics and visualization platform
@@ -8,7 +8,7 @@
   * Instant sharing and embedding of dashboards
 
 ### logstash
-![image](slowmotion/basic_logstash_pipeline.png)
+![image](images/basic_logstash_pipeline.png)
 
   * input plugin [[https://www.elastic.co/guide/en/logstash/current/input-plugins.html]]
     * socket, http, kafka, jdbc, ...
