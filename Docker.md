@@ -15,6 +15,11 @@ docker run --name gitlab-postgresql -d \
 --volume /srv/docker/gitlab/postgresql:/var/lib/postgresql \
 sameersbn/postgresql:9.4-11
 ```
+  * in case of migration failed
+```
+$ su - postgres
+$ psql -d gitlabdb -c "CREATE EXTENSION pg_trgm;"
+```
 
   * redis
 ```bash
