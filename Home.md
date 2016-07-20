@@ -1,1 +1,1 @@
-Welcome to the slowmotion wiki!
+## slowmotion's note
