@@ -20,3 +20,26 @@ https://github.com/codegangsta/negroni.git
 ```bash
 https://github.com/Sirupsen/logrus.git
 ```
+
+### tips
+  * date
+```bash
+t := time.Now()
+utc, err := time.LoadLocation("GMT") 
+now := t.In(utc).Format("Wed, _2 Jul 2006 15:04:05 GMT")
+```
+  * url
+```bash
+url := "https://211.43.177.30"
+resource := "/login"
+
+urls, _ := url.Parse(url)
+urls.Path += resource
+
+parameters := url.Values{}
+parameters.Add("a", "test")
+urls.RawQuery = parameters.Encode()
+
+urlStr := urls.String()
+fmt.Println(urlStr)
+```
