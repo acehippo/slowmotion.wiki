@@ -4,7 +4,7 @@
 ### build
   * using docker
 ```bash
-docker run --rm -v "$PWD":/usr/src/MyApp -v "$GOPATH":/go -w /usr/src/MyApp golang:1.5 bash -c "go get; go build -v"
+$ docker run --rm -v "$PWD":/usr/src/MyApp -v "$GOPATH":/go -w /usr/src/MyApp golang:1.5 bash -c "go get; go build -v"
 ```
 
 ### library
@@ -23,13 +23,13 @@ https://github.com/Sirupsen/logrus.git
 
 ### tips
   * date
-```bash
+```go
 t := time.Now()
 utc, err := time.LoadLocation("GMT") 
 now := t.In(utc).Format("Wed, _2 Jul 2006 15:04:05 GMT")
 ```
   * url
-```bash
+```go
 url := "https://211.43.177.30"
 resource := "/login"
 
