@@ -4,7 +4,11 @@
 ### build
   * using docker
 ```bash
-$ docker run --rm -v "$PWD":/usr/src/MyApp -v "$GOPATH":/go -w /usr/src/MyApp golang:1.5 bash -c "go get; go build -v"
+$ docker run --rm -v "$PWD":/usr/src/MyApp -v "$GOPATH":/go -w /usr/src/MyApp golang:1.5 \
+  bash -c "go get; go build -v"
+$ docker run --rm -v "$PWD":/usr/src/MyApp -v "$GOPATH":/go -w /go/src/MyApp golang:1.6 \
+  bash -c "go get; go build -v \
+  -ldflags \"-X main.timestamp=`date '+%Y-%m-%d_%H:%M:%S_%Z'` -X main.commit=`git rev-parse HEAD`\""
 ```
 
 ### library
