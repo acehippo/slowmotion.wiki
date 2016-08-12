@@ -8,12 +8,12 @@
 
   * postgre db
 ```bash
-docker run --name gitlab-postgresql -d \
---env 'DB_NAME=gitlabhq_production' \
---env 'DB_USER=gitlab' \
---env 'DB_PASS=1234qwer' \
---volume /srv/docker/gitlab/postgresql:/var/lib/postgresql \
-sameersbn/postgresql:9.4-11
+$ docker run --name gitlab-postgresql -d \
+  --env 'DB_NAME=gitlabhq_production' \
+  --env 'DB_USER=gitlab' \
+  --env 'DB_PASS=1234qwer' \
+  --volume /srv/docker/gitlab/postgresql:/var/lib/postgresql \
+  sameersbn/postgresql:9.4-11
 ```
   * in case of migration failed
 ```
@@ -23,38 +23,38 @@ $ psql -d gitlabdb -c "CREATE EXTENSION pg_trgm;"
 
   * redis
 ```bash
-docker run --name gitlab-redis -d \
---volume /srv/docker/gitlab/redis:/var/lib/redis \
-sameersbn/redis:latest
+$ docker run --name gitlab-redis -d \
+  --volume /srv/docker/gitlab/redis:/var/lib/redis \
+  sameersbn/redis:latest
 ```
 
   * gitlab
 ```bash
-docker run --name gitlab -d \
---link gitlab-postgresql:postgresql --link gitlab-redis:redisio \
---publish 10022:22 --publish 10080:80 \
---env 'GITLAB_PORT=10080' --env 'GITLAB_SSH_PORT=10022' \
---env 'GITLAB_SECRETS_DB_KEY_BASE=long-and-random-alpha-numeric-string' \
---volume /srv/docker/gitlab/gitlab:/home/git/data \
-sameersbn/gitlab:8.3.2
+$ docker run --name gitlab -d \
+  --link gitlab-postgresql:postgresql --link gitlab-redis:redisio \
+  --publish 10022:22 --publish 10080:80 \
+  --env 'GITLAB_PORT=10080' --env 'GITLAB_SSH_PORT=10022' \
+  --env 'GITLAB_SECRETS_DB_KEY_BASE=long-and-random-alpha-numeric-string' \
+  --volume /srv/docker/gitlab/gitlab:/home/git/data \
+  sameersbn/gitlab:8.3.2
 ```
 
 ## docker registry
   * private registry
 ```bash
-docker pull registry:latest
-docker run -d -p 5000:5000 --name narsha-registry -v /tmp/registry:/tmp/registry registry
+$ docker pull registry:latest
+$ docker run -d -p 5000:5000 --name narsha-registry -v /tmp/registry:/tmp/registry registry
 ```
 
 ## ambassador example
   * host
 ```bash
-docker run -d --link gitlab-redis:redis --name redis_ambassador -p 6379:6379 svendowideit/ambassador
+$ docker run -d --link gitlab-redis:redis --name redis_ambassador -p 6379:6379 svendowideit/ambassador
 ```
   * client
 ```bash
-sudo docker run -d --name redis_ambassador --expose 6379 -e REDIS_PORT_6379_TCP=tcp://10.251.51.170:6379 svendowideit/ambassador
-sudo docker run -it --rm --link redis_ambassador:redis relateiq/redis-cli
+$ sudo docker run -d --name redis_ambassador --expose 6379 -e REDIS_PORT_6379_TCP=tcp://10.251.51.170:6379 svendowideit/ambassador
+$ sudo docker run -it --rm --link redis_ambassador:redis relateiq/redis-cli
 ```
 
 
@@ -63,18 +63,18 @@ sudo docker run -it --rm --link redis_ambassador:redis relateiq/redis-cli
 ### docker build and test
   * build Dockerfile and run docker 
 ```bash
-docker build -t ocfs-rest-service .
+$ docker build -t ocfs-rest-service .
 ```
   * run docker example
 ```bash
-docker run -d --name ocfs -p 10022:22 -p 10080:80 ocfs-rest-service
+$ docker run -d --name ocfs -p 10022:22 -p 10080:80 ocfs-rest-service
 ```
 
 ### tag and push into registry
   * tag and push example
 ```bash
-docker tag ${image id} dregistry-us-rel.cloudpi.net/narsha/ocfs-rest-service:0.1
-docker push dregistry-us-rel.cloudpi.net/narsha/ocfs-rest-service:0.1
+$ docker tag ${image id} dregistry-us-rel.cloudpi.net/narsha/ocfs-rest-service:0.1
+$ docker push dregistry-us-rel.cloudpi.net/narsha/ocfs-rest-service:0.1
 ```
 
 ### Docker file
