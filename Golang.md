@@ -1,6 +1,7 @@
 ### go-ide
+  * https://github.com/saturnism/go-ide.git
 ```bash
-$ docker run --rm -it --name go-ide -v "$PWD":/go/src/app -w /go/src/neptune-api saturnism/go-ide
+$ docker run --rm -it --name go-ide -v "$PWD":/go/src/app -w /go/src/app saturnism/go-ide
 ```
 
 ### command
