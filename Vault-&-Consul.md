@@ -10,7 +10,7 @@ $ export VAULT_ADDR="http://127.0.0.1:8200"
 ```
 
 ### vault commands
-```
+```bash
 $ vault init
 $ vault unseal
 $ vault auth {token}
@@ -21,4 +21,22 @@ Key             	Value
 ---             	-----
 refresh_interval	2592000
 value           	world
+
+# create token with policy
+$ cat /vault/config/griffin.hcl 
+path "secret/sdc/uuid/*" {
+  policy = "read"
+}
+
+path "secret/keys/docker/*" {
+  policy = "read"
+}
+$ vault token-create -policy="griffin"
+Key             Value
+---             -----
+token           39e14294-0f4f-158a-5cb9-13809dc3b05d
+token_accessor  e3daeb92-e912-4c48-f186-9b81513be304
+token_duration  720h0m0s
+token_renewable true
+token_policies  [default griffin]
 ```
