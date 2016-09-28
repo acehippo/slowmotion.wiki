@@ -3,7 +3,7 @@
 $ docker run -d -p 8200:8200 --hostname vault --name vault --link consul:consul \
   -v $PWD/test.hcl:/config/config.hcl sjourdan/vault server --config=/config/config.hcl
 
-$ docker run -d -p 8400:8400 -p 8500:8500 -p 54:53/udp -h consul-server-node \
+$ docker run -d -p 8400:8400 -p 8500:8500 -p 53:53/udp -h consul-server-node \
   -v /mnt/consul:/data --name consul progrium/consul -server -bootstrap
 
 $ export VAULT_ADDR="http://127.0.0.1:8200"
