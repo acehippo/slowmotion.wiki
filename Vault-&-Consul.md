@@ -8,6 +8,24 @@ $ docker run -d -p 8400:8400 -p 8500:8500 -p 54:53/udp -h consul-server-node \
 
 $ export VAULT_ADDR="http://127.0.0.1:8200"
 ```
+### docker-compose.yml
+```yml
+dev:
+  image: vault:0.6.1
+  restart: always
+  ports:
+    - 8200
+  dns:
+    - 8.8.8.8
+    - 8.8.4.4
+  hostname: vault-dev
+  environment:
+    - VAULT_ADDR=http://vault:8200
+    - VAULT_LOCAL_CONFIG={"backend":{"consul":{"address":"consul:8500","path":"vault"}},"listener":{"tcp":{"address":"vault:8200","tls_disable":1}},"disable_mlock":true}
+  stdin_open: true
+  tty: true
+  command: vault server -config=/vault/config
+```
 
 ### vault commands
 ```bash
