@@ -1,6 +1,6 @@
 ### short cuts
 
-```
+```bash
 ctrl + b, : -> key 입력
 
 # 새 세션 생성
