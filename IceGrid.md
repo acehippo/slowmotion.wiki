@@ -14,7 +14,7 @@ $ icegridnode --daemon --nochdir --Ice.Config=config.node
 $ icegridadmin --Ice.Config=config.client
 ```
   * config.grid
-```
+```bash
 #
 # The IceGrid instance name.
 #
@@ -52,7 +52,7 @@ IceGridAdmin.Username=foo
 IceGridAdmin.Password=bar
 ```
   * config.node
-```
+```bash
 IceGrid.Node.Name=node-pdss-1
 IceGrid.Node.Endpoints=default -t 10000
 IceGrid.Node.Data=db/node-pdss-1
@@ -63,7 +63,7 @@ IceGridAdmin.Username=foo
 IceGridAdmin.Password=bar
 ```
   * config.client
-```
+```bash
 Ice.Default.Locator=SVOICE/Locator:default -t 3000 -h localhost -p 12000
 IceGridAdmin.Username=foo
 IceGridAdmin.Password=bar
