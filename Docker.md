@@ -58,31 +58,29 @@ $ sudo docker run -it --rm --link redis_ambassador:redis relateiq/redis-cli
 ```
 
 
-## OCFS rest service
-
-### docker build and test
+### docker build and run
   * build Dockerfile and run docker 
 ```bash
-$ docker build -t ocfs-rest-service .
+$ docker build -t test-service .
 ```
   * run docker example
 ```bash
-$ docker run -d --name ocfs -p 10022:22 -p 10080:80 ocfs-rest-service
+$ docker run -d --name test -p 10022:22 -p 10080:80 test-service
 ```
 
 ### tag and push into registry
   * tag and push example
 ```bash
-$ docker tag ${image id} dregistry-us-rel.cloudpi.net/narsha/ocfs-rest-service:0.1
-$ docker push dregistry-us-rel.cloudpi.net/narsha/ocfs-rest-service:0.1
+$ docker tag ${image id} tset-service:0.1
+$ docker push test-seservice:0.1
 ```
 
-### Docker file
+### Docker file sample
   * based on centos 7
-  * run ocfs rest service jar and sshd
+  * run rest service jar and sshd
 ```bash
 FROM centos:centos7
-MAINTAINER yui
+MAINTAINER slowmotion
 
 ENV TERM xterm
 
@@ -90,8 +88,8 @@ ENV TERM xterm
 ENV JDK_VERSION 1.8.0_45
 
 # Install oracle-jdk8
-RUN http_proxy="http://168.219.61.252:8080" yum -y update
-RUN http_proxy="http://168.219.61.252:8080" yum install -y \
+RUN yum -y update && \
+  yum install -y \
   java-1.8.0-openjdk \
   java-1.8.0-openjdk-devel \
   openssh-server \
@@ -99,8 +97,8 @@ RUN http_proxy="http://168.219.61.252:8080" yum install -y \
   sudo \
   passwd \
   vim-enhanced \
-  which
-RUN http_proxy="http://168.219.61.252:8080" yum clean all
+  which && \
+  yum clean all
 
 # add user
 RUN useradd narsha \
