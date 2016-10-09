@@ -78,7 +78,7 @@ $ docker push test-seservice:0.1
 ### Docker file sample
   * based on centos 7
   * run rest service jar and sshd
-```bash
+```Dockerfile
 FROM centos:centos7
 MAINTAINER slowmotion
 
