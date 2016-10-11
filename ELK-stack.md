@@ -16,7 +16,7 @@
   * outpu plugin [[https://www.elastic.co/guide/en/logstash/current/output-plugins.html]]
     * elasticsearch, socket, redis, kafka, ...
   * config
-```bash
+```hcl
 input {
   file {
     codec => json
