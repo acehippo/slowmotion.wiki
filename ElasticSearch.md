@@ -254,7 +254,7 @@ $ curl -XGET 'http://localhost:9200/_cluster/stats'
   * GET my_index/_stats
   * GET _all/_stats
   * GET _cluster/pending_tasks
-```bash
+```json
 {
    "tasks": [
       {
@@ -300,7 +300,7 @@ ip         port heapPercent heapMax
 ```
 
   * PUT /_cluster/settings
-```bash
+```json
 {
     "persistent" : {
         "discovery.zen.minimum_master_nodes" : 2 
@@ -311,7 +311,7 @@ ip         port heapPercent heapMax
 }
 ```
     * Disable/Enable shard allocation
-```bash
+```json
 {
     "transient" : {
         "cluster.routing.allocation.enable" : "none"
@@ -326,7 +326,7 @@ ip         port heapPercent heapMax
 ```
 
   * PUT _snapshot/my_backup 
-```bash
+```json
 {
     "type": "fs",
     "settings": {
