@@ -20,8 +20,10 @@ $ docker run --rm -v "$PWD":/usr/src/MyApp -v "$GOPATH":/go -w /go/src/MyApp gol
 ### library
   * mux - URL router & dispatcher `go get github.com/gorilla/mux.git`
   * negroni - http middleware `go get github.com/codegangsta/negroni.git`
+  * cors - cors middleware `github.com/rs/cors`
   * logrus - pluggable logging `go get github.com/Sirupsen/logrus`
   * websocketproxy `go get github.com/koding/websocketproxy`
+  * jwt-go `github.com/dgrijalva/jwt-go`
 
 ### tips
   * date
