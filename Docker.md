@@ -2,9 +2,37 @@
 
 ### Contributing to Docker [![GoDoc](https://godoc.org/github.com/docker/docker?status.svg)](https://godoc.org/github.com/docker/docker)
 
-### settings for via proxy : /etc/default/docker
+### docker behind proxy
+- ubuntu 14.04 : `/etc/default/docker`
+```bash
+# Docker Upstart and SysVinit configuration file
 
-## gitlab
+#
+# THIS FILE DOES NOT APPLY TO SYSTEMD
+#
+#   Please see the documentation for "systemd drop-ins":
+#   https://docs.docker.com/engine/articles/systemd/
+#
+
+# Customize location of Docker binary (especially for development testing).
+#DOCKERD="/usr/local/bin/dockerd"
+
+# Use DOCKER_OPTS to modify the daemon startup options.
+DOCKER_OPTS="--dns 8.8.8.8 --dns 8.8.4.4"
+
+# If you need Docker to use an HTTP proxy, it can also be specified here.
+export http_proxy="http://127.0.0.1:3128/"
+
+# This is also a handy place to tweak where Docker's temporary files go.
+#export TMPDIR="/mnt/bigdrive/docker-tmp
+```
+- ubuntu 16.04 : `/etc/systemd/system/docker.service.d/http-proxy.conf`
+```cfg
+[Service]
+Environment="HTTP_PROXY=http://127.0.0.1:8080/"
+```
+
+### gitlab
 
   * postgre db
 ```bash
@@ -39,14 +67,14 @@ $ docker run --name gitlab -d \
 sameersbn/gitlab:8.3.2
 ```
 
-## docker registry
+### docker registry
   * private registry
 ```bash
 $ docker pull registry:latest
 $ docker run -d -p 5000:5000 --name narsha-registry -v /tmp/registry:/tmp/registry registry
 ```
 
-## ambassador example
+### ambassador example
   * host
 ```bash
 $ docker run -d --link gitlab-redis:redis --name redis_ambassador -p 6379:6379 svendowideit/ambassador
