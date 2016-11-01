@@ -1,7 +1,6 @@
 ### Getting started [Docs](https://docs.docker.com)
-
-### Contributing to Docker [![GoDoc](https://godoc.org/github.com/docker/docker?status.svg)](https://godoc.org/github.com/docker/docker)
-
+[![GoDoc](https://godoc.org/github.com/docker/docker?status.svg)](https://godoc.org/github.com/docker/docker)
+***
 ### docker behind proxy
 - ubuntu 14.04 : `/etc/default/docker`
 ```bash
@@ -31,7 +30,7 @@ export http_proxy="http://127.0.0.1:3128/"
 [Service]
 Environment="HTTP_PROXY=http://127.0.0.1:8080/"
 ```
-
+***
 ### gitlab
 
   * postgre db
@@ -84,8 +83,7 @@ $ docker run -d --link gitlab-redis:redis --name redis_ambassador -p 6379:6379 s
 $ sudo docker run -d --name redis_ambassador --expose 6379 -e REDIS_PORT_6379_TCP=tcp://10.251.51.170:6379 svendowideit/ambassador
 $ sudo docker run -it --rm --link redis_ambassador:redis relateiq/redis-cli
 ```
-
-
+***
 ### docker build and run
   * build Dockerfile and run docker 
 ```bash
@@ -99,8 +97,8 @@ $ docker run -d --name test -p 10022:22 -p 10080:80 test-service
 ### tag and push into registry
   * tag and push example
 ```bash
-$ docker tag ${image id} tset-service:0.1
-$ docker push test-seservice:0.1
+$ docker tag test-service test-service:0.1
+$ docker push test-service:0.1
 ```
 
 ### Docker file sample
