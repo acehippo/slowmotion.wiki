@@ -2,6 +2,11 @@
 [![GoDoc](https://godoc.org/github.com/docker/docker?status.svg)](https://godoc.org/github.com/docker/docker)
 ***
 ### docker behind proxy
+- ubuntu 16.04 : `/etc/systemd/system/docker.service.d/http-proxy.conf`
+```cfg
+[Service]
+Environment="HTTP_PROXY=http://127.0.0.1:8080/"
+```
 - ubuntu 14.04 : `/etc/default/docker`
 ```bash
 # Docker Upstart and SysVinit configuration file
@@ -24,11 +29,6 @@ export http_proxy="http://127.0.0.1:3128/"
 
 # This is also a handy place to tweak where Docker's temporary files go.
 #export TMPDIR="/mnt/bigdrive/docker-tmp
-```
-- ubuntu 16.04 : `/etc/systemd/system/docker.service.d/http-proxy.conf`
-```cfg
-[Service]
-Environment="HTTP_PROXY=http://127.0.0.1:8080/"
 ```
 ***
 ### gitlab
