@@ -101,7 +101,7 @@ $ docker tag test-service test-service:0.1
 $ docker push test-service:0.1
 ```
 
-### Docker file sample
+### Dockerfile sample
   * based on centos 7
   * run rest service jar and sshd
 ```Dockerfile
