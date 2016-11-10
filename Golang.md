@@ -47,3 +47,19 @@ urls.RawQuery = parameters.Encode()
 urlStr := urls.String()
 fmt.Println(urlStr)
 ```
+  * json
+```go
+data, _ := json.Marshal(c)
+var out bytes.Buffer
+json.Indent(&out, data, "", "  ")
+
+fmt.Println(out.String())
+```
+  * http
+```go
+func WriteJson(w http.ResponseWriter, code int, v interface{}) error {
+    w.Header().Set("Content-Type", "application/json")
+    w.WriteHeader(code)
+    return json.NewEncoder(w).Encode(v)
+}
+```
