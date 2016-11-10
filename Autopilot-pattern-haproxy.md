@@ -78,3 +78,33 @@ do
     exit
 done
 ```
+
+* haproxy.cfg.ctmpl
+```bash
+global
+  # daemon
+  maxconn 2048
+  tune.ssl.default-dh-param 2048
+
+defaults
+  mode http
+  timeout connect 5000ms
+  timeout client 50000ms
+  timeout server 50000ms
+
+frontend https-in
+  bind 0.0.0.0:80
+  bind 0.0.0.0:443 ssl crt /usr/local/etc/haproxy/haproxy.pem
+
+  acl host_trident_consul hdr(host) -i trident-consul-{{ env "APIGW_ENV" }}.cloudpi.net
+  use_backend trident-consul if host_trident_consul
+
+  default_backend servers
+
+# {{ env "APIGW_ENV" }}
+backend servers{{ range printf "%s.apigw" (env "APIGW_ENV") | service }}
+  server neptune-api {{ .Address }}:{{ .Port }} check maxconn 256{{ end }}
+
+backend trident-consul
+  server trident-consul {{ env "CONSUL_ADDR" }} check maxconn 256
+```
