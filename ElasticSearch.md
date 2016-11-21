@@ -17,6 +17,8 @@ Monitoring through Kibana
   * options : ?level={indices or shards}
 ```bash
 $ curl -XGET 'http://localhost:9200/_cluster/health'
+```
+```json
 {
   "cluster_name": "elasticsearch",
   "status": "yellow",
@@ -38,6 +40,8 @@ $ curl -XGET 'http://localhost:9200/_cluster/health'
   * GET _nodes/stats
 ```bash
 $ curl -XGET 'http://localhost:9200/_nodes/stats'
+```
+```json
 {
   "cluster_name": "elasticsearch",
   "nodes": {
@@ -92,11 +96,17 @@ $ curl -XGET 'http://localhost:9200/_nodes/stats'
           "scroll_time_in_millis": 0,
           "scroll_current": 0
         },
-...
+        ...
+      }
+    }
+  }
+}
 ```
   * GET _cluster/stats
 ```bash
 $ curl -XGET 'http://localhost:9200/_cluster/stats'
+```
+```json
 {
   "timestamp": 1456363018718,
   "cluster_name": "elasticsearch",
