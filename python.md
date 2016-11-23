@@ -3,9 +3,6 @@
 ```python
 from ctypes import *
 
-"""
- finger print element structure refered from "fp.h"
-"""
 class fp_element_struct(Structure):
     _fields_ = [("fp_hash", c_int),
                 ("time_index", c_int)]
