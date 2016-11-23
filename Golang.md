@@ -1,3 +1,4 @@
+
 ### go-ide
   * https://github.com/saturnism/go-ide.git
 ```bash
@@ -17,7 +18,7 @@ $ docker run --rm -v "$PWD":/usr/src/MyApp -v "$GOPATH":/go -w /go/src/MyApp gol
   -ldflags \"-X main.timestamp=`date '+%Y-%m-%d_%H:%M:%S_%Z'` -X main.commit=`git rev-parse HEAD`\""
 ```
 
-### library
+### library - http://awesome-go.com
   * mux - URL router & dispatcher https://github.com/gorilla/mux
   * negroni - http middleware https://github.com/codegangsta/negroni
   * cors - cors middleware https://github.com/rs/cors
