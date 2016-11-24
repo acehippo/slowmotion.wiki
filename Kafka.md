@@ -1,6 +1,6 @@
 #### References
 - http://kafka.apache.org/
-- dockersetup - http://howtoprogram.xyz/2016/07/21/using-apache-kafka-docker
+- [run using docker](http://howtoprogram.xyz/2016/07/21/using-apache-kafka-docker)
 ```bash
 # run zookeeper and kafka
 $ docker run -d -p 2181:2181 --name zookeeper jplock/zookeeper
