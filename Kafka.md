@@ -1,4 +1,22 @@
-#### http://kafka.apache.org/
+#### References
+- http://kafka.apache.org/
+- dockersetup - http://howtoprogram.xyz/2016/07/21/using-apache-kafka-docker
+```bash
+# run zookeeper and kafka
+$ docker run -d -p 2181:2181 --name zookeeper jplock/zookeeper
+$ docker run -d --name kafka --link zookeeper:zookeeper ches/kafka
+
+# get zookeeper and kafka ip
+$ ZK_IP=$(docker inspect --format '{{ .NetworkSettings.IPAddress }}' zookeeper)
+$ KAFKA_IP=$(docker inspect --format '{{ .NetworkSettings.IPAddress }}' kafka)
+
+# create topic
+$ docker run --rm ches/kafka kafka-console-consumer.sh --topic test --from-beginning --zookeeper $ZK_IP:2181
+# produce datas
+$ docker run --rm --interactive ches/kafka kafka-console-producer.sh --topic test --broker-list $KAFKA_IP:9092
+# consume datas
+$ docker run --rm ches/kafka kafka-console-consumer.sh --topic test --from-beginning --zookeeper $ZK_IP:2181
+```
 
 ### What is Kafka good for?
 
