@@ -6,7 +6,7 @@
 > - Remote procedure call (RPC).
 > - Simple integration with dynamic languages. Code generation is not required to read or write data files nor to use or implement RPC protocols. Code generation as an optional optimization, only worth implementing for statically typed languages.
 
-#### golang library
+#### golang library for avro
 ```go
 import "github.com/linkedin/goavro"
 
