@@ -7,13 +7,12 @@ func quickSort(arr []int, left int, right int) {
 
 	tmp := 0
 	pivot := arr[(left+right)/2]
-	pivotf := math.Abs(float64(pivot))
 
 	for i <= j {
-		for math.Abs(float64(arr[i])) < pivotf {
+		for arr[i] < pivot {
 			i++
 		}
-		for math.Abs(float64(arr[j])) > pivotf {
+		for arr[j] > pivot {
 			j--
 		}
 
