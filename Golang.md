@@ -27,6 +27,7 @@ $ docker run --rm -v "$PWD":/usr/src/MyApp -v "$GOPATH":/go -w /go/src/MyApp gol
   * jwt-go https://github.com/dgrijalva/jwt-go
   * render https://github.com/unrolled/render
   * gcache https://github.com/bluele/gcache
+  * kafka https://github.com/Shopify/sarama
 
 ### tips
   * date
