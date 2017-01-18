@@ -7,3 +7,4 @@
  - OAuth 2.0
 
    [[http://www.joinc.co.kr/w/man/12/oAuth2/About]]
+  - [golang example](https://jacobmartins.com/2016/02/29/getting-started-with-oauth2-in-go/)
