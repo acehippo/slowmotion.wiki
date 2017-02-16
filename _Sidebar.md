@@ -1,13 +1,11 @@
-### [OAuth2.0](Auth)
-
 ### Docker
-> ### [info](Docker)
-> ### [vault/consul](Vault & Consul)
-> ### [graylog](GrayLog)
-> ### [autopilot haproxy](Autopilot pattern haproxy)
+> - [info](Docker)
+> - [vault/consul](Vault & Consul)
+> - [graylog](GrayLog)
+> - [autopilot haproxy](Autopilot pattern haproxy)
 
 ### [Golang](Golang)
-
+### [OAuth2.0](Auth)
 ### [Avro](Avro)
 
 ### Elastic
@@ -15,7 +13,7 @@
 > ### [ELK](EKL stack)
 
 ### etc
-> [tips](Tips)
-> [tmux](tmux)
-> [nfs](NFS)
-> [icegrid](IceGrid)
+> - [tips](Tips)
+> - [tmux](tmux)
+> - [nfs](NFS)
+> - [icegrid](IceGrid)
