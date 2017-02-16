@@ -1,11 +1,12 @@
 ### Docker
-> - [info](Docker)
-> - [vault/consul](Vault & Consul)
-> - [graylog](GrayLog)
-> - [autopilot haproxy](Autopilot pattern haproxy)
+> - [Info](Docker)
+> - [Vault/Consul](Vault & Consul)
+> - [Graylog](GrayLog)
+> - [Autopilot HAproxy](Autopilot pattern haproxy)
 
 ### [Golang](Golang)
 ### [OAuth2.0](Auth)
+### [Kafka](Kafka)
 ### [Avro](Avro)
 
 ### Elastic
