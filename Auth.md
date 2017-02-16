@@ -9,4 +9,5 @@
 
 ---
 ### OAuth 2.0
+- code grant authorization with auth0.com
 ![code grant](images/authorization-code-grant.png)
