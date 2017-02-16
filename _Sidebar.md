@@ -11,7 +11,7 @@
 
 ### Elastic
 > ### [Elastic Search](ElasticSearch)
-> ### [ELK](EKL stack)
+> ### [ELK](ELK stack)
 
 ### etc
 > - [tips](Tips)
