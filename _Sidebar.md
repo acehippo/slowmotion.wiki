@@ -1,1 +1,1 @@
-- [Auth](OAuth2.0)
+- [OAuth2.0](Auth)
