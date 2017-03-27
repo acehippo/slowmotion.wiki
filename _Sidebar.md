@@ -1,6 +1,6 @@
 ### Docker
  + [Info](Docker)
- + [Vault/Consul](Vault)
+ + [Vault](Vault)
  + [Graylog](GrayLog)
  + [Autopilot HAproxy](Autopilot_pattern_haproxy)
 
