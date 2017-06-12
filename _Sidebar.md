@@ -19,3 +19,4 @@
  + [tmux](tmux)
  + [nfs](NFS)
  + [icegrid](IceGrid)
+ + [stock](stock)
