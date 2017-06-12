@@ -1,0 +1,11 @@
+### free images, fonts, etc.
+* [All the Free Stock](http://allthefreestock.com/)
+* [Stock up](https://www.sitebuilderreport.com/stock-up)
+* [Pixabay](https://pixabay.com/)
+* [Picjumbo](https://picjumbo.com/)
+* [Public domain archive](http://publicdomainarchive.com/)
+* [Unsplash](https://unsplash.com/)
+* [Super Famous](http://superfamous.com/images)
+* [Splitshire](http://gratisography.com/)
+* [Pexels](https://www.pexels.com/)
+* [Magdeleine](https://magdeleine.co/)
