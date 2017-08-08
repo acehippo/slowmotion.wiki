@@ -28,6 +28,8 @@ $ docker run --rm -v "$PWD":/usr/src/MyApp -v "$GOPATH":/go -w /go/src/MyApp gol
   * render https://github.com/unrolled/render
   * gcache https://github.com/bluele/gcache
   * kafka https://github.com/Shopify/sarama
+  * columnize https://github.com/ryanuber/columnize.git
+  * echo https://echo.labstack.com/
 
 ### tips
   * date
