@@ -30,6 +30,8 @@ $ docker run --rm -v "$PWD":/usr/src/MyApp -v "$GOPATH":/go -w /go/src/MyApp gol
   * kafka https://github.com/Shopify/sarama
   * columnize https://github.com/ryanuber/columnize.git
   * echo https://echo.labstack.com/
+  * kubernetes client https://github.com/kubernetes/client-go.git
+  * cobra https://github.com/spf13/cobra.git
 
 ### tips
   * date
