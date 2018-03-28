@@ -20,3 +20,4 @@
  + [nfs](NFS)
  + [icegrid](IceGrid)
  + [stock](stock)
+ + [rescue](Rescue File System)
